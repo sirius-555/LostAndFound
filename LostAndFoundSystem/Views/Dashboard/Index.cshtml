@@ -1,0 +1,129 @@
+@{
+    ViewData["Title"] = "Dashboard Overview";
+    string role = ViewBag.UserRole ?? "User";
+}
+
+<div class="animate-fade-in">
+    <!-- Welcome Header -->
+    <div class="card border-0 shadow-md p-4 mb-4" style="background: linear-gradient(135deg, var(--clr-primary), #4f46e5); color: white; border-radius: var(--radius-lg);">
+        <div class="row align-items-center">
+            <div class="col">
+                <h2 class="fw-bold mb-1">Welcome back, @ViewBag.UserName! 👋</h2>
+                <p class="mb-0 opacity-75">You have @ViewBag.PendingItems pending items to review today.</p>
+            </div>
+            <div class="col-auto d-none d-md-block">
+                <i class="bi bi-stars fs-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Grid -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <a asp-controller="Item" asp-action="Index" class="text-decoration-none">
+                <div class="card stat-card hover-lift transition">
+                    <div class="stat-icon bg-primary-subtle text-primary">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div class="text-muted small fw-bold text-uppercase">Total Items</div>
+                    <div class="d-flex align-items-center justify-content-between mt-2">
+                        <h3 class="mb-0 fw-bold">@ViewBag.TotalItems</h3>
+                        <span class="text-success small fw-bold">System Total</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <a asp-controller="Item" asp-action="Index" asp-route-category="Lost" class="text-decoration-none">
+                <div class="card stat-card hover-lift transition">
+                    <div class="stat-icon bg-danger-subtle text-danger">
+                        <i class="bi bi-exclamation-octagon"></i>
+                    </div>
+                    <div class="text-muted small fw-bold text-uppercase">Lost Items</div>
+                    <div class="d-flex align-items-center justify-content-between mt-2">
+                        <h3 class="mb-0 fw-bold">@ViewBag.LostItems</h3>
+                        <span class="text-danger small fw-bold">Action Needed</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <a asp-controller="Item" asp-action="Index" asp-route-category="Found" class="text-decoration-none">
+                <div class="card stat-card hover-lift transition">
+                    <div class="stat-icon bg-success-subtle text-success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div class="text-muted small fw-bold text-uppercase">Found Items</div>
+                    <div class="d-flex align-items-center justify-content-between mt-2">
+                        <h3 class="mb-0 fw-bold">@ViewBag.FoundItems</h3>
+                        <span class="text-success small fw-bold">Recovered</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <a asp-controller="Item" asp-action="Index" asp-route-status="Pending" class="text-decoration-none">
+                <div class="card stat-card hover-lift transition">
+                    <div class="stat-icon bg-warning-subtle text-warning">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <div class="text-muted small fw-bold text-uppercase">Pending</div>
+                    <div class="d-flex align-items-center justify-content-between mt-2">
+                        <h3 class="mb-0 fw-bold">@ViewBag.PendingItems</h3>
+                        <span class="text-warning small fw-bold">Reviewing</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Action Shortcuts -->
+    <h5 class="fw-bold mb-3 mt-5">Quick Actions</h5>
+    <div class="row g-4">
+        <div class="col-md-@(role == "Admin" ? "4" : "6")">
+            <a asp-controller="Item" asp-action="Create" class="text-decoration-none">
+                <div class="card p-4 h-100 border-0 shadow-sm hover-lift transition">
+                    <div class="stat-icon bg-primary text-white mb-3 shadow">
+                        <i class="bi bi-plus-lg"></i>
+                    </div>
+                    <h5 class="fw-bold text-text">Report Lost Item</h5>
+                    <p class="text-muted small mb-0">Help others find their belongings by submitting a detailed report.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-@(role == "Admin" ? "4" : "6")">
+            <a asp-controller="Item" asp-action="Index" class="text-decoration-none">
+                <div class="card p-4 h-100 border-0 shadow-sm hover-lift transition">
+                    <div class="stat-icon bg-success text-white mb-3 shadow">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h5 class="fw-bold text-text">Browse Items</h5>
+                    <p class="text-muted small mb-0">Search through the database of reported and found items.</p>
+                </div>
+            </a>
+        </div>
+
+        @if (role == "Admin")
+        {
+            <div class="col-md-4">
+                <a asp-controller="Admin" asp-action="Index" class="text-decoration-none">
+                    <div class="card p-4 h-100 border-0 shadow-sm hover-lift transition">
+                        <div class="stat-icon bg-sidebar text-white mb-3 shadow">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h5 class="fw-bold text-text">Admin Panel</h5>
+                        <p class="text-muted small mb-0">Manage system settings, users, and global item reports.</p>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .hover-lift:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg) !important;
+    }
+</style>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuder Components | Style Guide</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Reusing Sidebar (Mocked for brevity in guide) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-logo">
+                    <i class="bi bi-rocket-takeoff-fill text-primary"></i>
+                    <span>Tuder</span>
+                </a>
+            </div>
+            <div class="sidebar-menu">
+                <a href="index.html" class="sidebar-link">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="components.html" class="sidebar-link active">
+                    <i class="bi bi-layers-fill"></i>
+                    <span>Components</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-link text-text p-0" id="sidebarToggle">
+                        <i class="bi bi-list fs-4"></i>
+                    </button>
+                    <h5 class="mb-0 fw-bold">UI Components</h5>
+                </div>
+                <button class="btn btn-icon btn-light rounded-circle shadow-sm" id="themeToggle">
+                    <i class="bi bi-moon-stars-fill"></i>
+                </button>
+            </header>
+
+            <div class="page-content">
+                <div class="row g-4">
+                    <!-- Buttons -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 h-100">
+                            <h5 class="fw-bold mb-4">Buttons & Interactions</h5>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <button class="btn btn-primary">Primary Action</button>
+                                <button class="btn btn-outline-primary">Outline Button</button>
+                                <button class="btn btn-light border">Secondary</button>
+                                <button class="btn btn-danger">Danger</button>
+                                <button class="btn btn-success">Success</button>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-icon btn-primary rounded-circle"><i class="bi bi-plus-lg"></i></button>
+                                <button class="btn btn-icon btn-light border rounded-circle"><i class="bi bi-pencil"></i></button>
+                                <button class="btn btn-icon btn-danger rounded-circle"><i class="bi bi-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 h-100">
+                            <h5 class="fw-bold mb-4">Alerts & Status</h5>
+                            <div class="alert alert-primary border-0 rounded-4 shadow-sm" role="alert">
+                                <i class="bi bi-info-circle-fill me-2"></i> This is a premium notice for users.
+                            </div>
+                            <div class="alert alert-success border-0 rounded-4 shadow-sm" role="alert">
+                                <i class="bi bi-check-circle-fill me-2"></i> Action completed successfully!
+                            </div>
+                            <div class="alert alert-warning border-0 rounded-4 shadow-sm" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i> Storage is almost full.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forms -->
+                    <div class="col-12">
+                        <div class="card p-4">
+                            <h5 class="fw-bold mb-4">Form Controls (Floating Labels)</h5>
+                            <form class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="fName" placeholder="John">
+                                        <label for="fName">First Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="emailAddr" placeholder="name@example.com">
+                                        <label for="emailAddr">Email address</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="roleSelect">
+                                            <option selected>Select Role</option>
+                                            <option value="1">Administrator</option>
+                                            <option value="2">Project Manager</option>
+                                            <option value="3">Member</option>
+                                        </select>
+                                        <label for="roleSelect">User Role</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="file" class="form-control" id="fileUpload">
+                                        <label for="fileUpload">Upload Asset</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary px-5">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tabs & Empty States -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 h-100">
+                            <h5 class="fw-bold mb-4">Tabs & Content</h5>
+                            <ul class="nav nav-pills mb-3 gap-2" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active rounded-pill px-4" id="tab1-tab" data-bs-toggle="pill" data-bs-target="#tab1" type="button">Active</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link rounded-pill px-4" id="tab2-tab" data-bs-toggle="pill" data-bs-target="#tab2" type="button">Archived</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="pills-tabContent">
+                                <div class="tab-pane fade show active" id="tab1" role="tabpanel">
+                                    <div class="p-5 text-center bg-light rounded-4 border border-dashed">
+                                        <i class="bi bi-box2-heart fs-1 text-muted opacity-50"></i>
+                                        <p class="mt-3 text-muted">No active items found here.</p>
+                                        <button class="btn btn-sm btn-primary mt-2">Create New</button>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="tab2" role="tabpanel">
+                                    <p class="text-muted">History and archived items will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modals & Skeletons -->
+                    <div class="col-lg-6">
+                        <div class="card p-4 h-100">
+                            <h5 class="fw-bold mb-4">Modals & Loading Skeletons</h5>
+                            <button type="button" class="btn btn-dark w-100 mb-4" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                Launch Premium Modal
+                            </button>
+                            
+                            <div class="placeholder-glow">
+                                <div class="placeholder col-12 rounded-3 mb-2" style="height: 20px;"></div>
+                                <div class="placeholder col-8 rounded-3 mb-2" style="height: 20px;"></div>
+                                <div class="placeholder col-4 rounded-3" style="height: 20px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header border-0 p-4">
+                    <h5 class="modal-title fw-bold">Upgrade to Pro</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 pt-0">
+                    <p class="text-muted">Get access to advanced analytics, unlimited projects, and team collaboration features.</p>
+                    <div class="p-3 bg-light rounded-4 mb-3 border">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="fw-bold">Enterprise Plan</span>
+                            <span class="fs-4 fw-bold">$99<span class="fs-6 text-muted fw-normal">/mo</span></span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 py-3 rounded-4 fw-bold shadow">Start 14-day Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
